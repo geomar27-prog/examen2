@@ -1,0 +1,58 @@
+INICIO
+
+    DEFINIR idCliente[100], nombreCliente[100]
+    DEFINIR idMedico[50], nombreMedico[50]
+    DEFINIR citaCliente[50], citaMedico[50], citaDia[50], citaHora[50]
+
+    totalClientes ← 0
+    totalMedicos ← 0
+    totalCitas ← 0
+
+    REPETIR
+
+        MOSTRAR "1. Registrar Cliente"
+        MOSTRAR "2. Registrar Medico"
+        MOSTRAR "3. Crear Cita"
+        MOSTRAR "4. Ver Citas"
+        MOSTRAR "0. Salir"
+
+        LEER opcion
+
+        SEGÚN opcion HACER
+
+            CASO 1:
+                LEER id, nombre
+                GUARDAR idCliente[totalClientes]
+                GUARDAR nombreCliente[totalClientes]
+                totalClientes ← totalClientes + 1
+            FIN CASO
+
+            CASO 2:
+                LEER id, nombre
+                GUARDAR idMedico[totalMedicos]
+                GUARDAR nombreMedico[totalMedicos]
+                totalMedicos ← totalMedicos + 1
+            FIN CASO
+
+            CASO 3:
+                LEER idCliente, idMedico, dia, hora
+
+                GUARDAR citaCliente[totalCitas]
+                GUARDAR citaMedico[totalCitas]
+                GUARDAR citaDia[totalCitas]
+                GUARDAR citaHora[totalCitas]
+
+                totalCitas ← totalCitas + 1
+            FIN CASO
+
+            CASO 4:
+                PARA i ← 0 HASTA totalCitas-1 HACER
+                    MOSTRAR citaCliente[i], citaMedico[i], citaDia[i], citaHora[i]
+                FIN PARA
+            FIN CASO
+
+        FIN SEGÚN
+
+    HASTA opcion = 0
+
+FIN
